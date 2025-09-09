@@ -1,0 +1,51 @@
+<% layout("/layouts/boilerplate") -%>
+
+<form method="POST" action="/listings/<%= listing._id %>?_method=PUT" novalidate class="needs-validation">
+
+  <h1>Edit a Listing</h1>
+  
+  <div class="row">
+    <div class="col-8 offset-2">
+
+      <!-- Title -->
+      <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input name="listing[title]" value="<%= listing.title %>" type="text" class="form-control" required />
+      </div>
+
+      <!-- Description -->
+      <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea name="listing[description]" class="form-control" rows="4" required><%= listing.description %></textarea>
+      </div>
+
+      <!-- Image -->
+      <div class="mb-3">
+        <label for="image" class="form-label">Image Link</label>
+        <input name="listing[image]" value="<%= listing.image %>" type="text" class="form-control" required />
+      </div>
+
+      <!-- Price + Country in one row -->
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <label for="price" class="form-label">Price</label>
+          <input name="listing[price]" value="<%= listing.price %>" type="number" class="form-control" required />
+        </div>
+        <div class="col-md-8 mb-3">
+          <label for="country" class="form-label">Country</label>
+          <input name="listing[country]" value="<%= listing.country %>" type="text" class="form-control" required />
+        </div>
+      </div>
+
+      <!-- Location -->
+      <div class="mb-3">
+        <label for="location" class="form-label">Location</label>
+        <input name="listing[location]" value="<%= listing.location %>" type="text" class="form-control" required />
+      </div>
+
+      <!-- Button -->
+      <button class="btn btn-dark edit-btn mt-3">Edit</button>
+
+    </div>
+  </div>
+</form>
